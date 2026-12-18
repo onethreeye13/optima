@@ -1,0 +1,15 @@
+name,role,skills,wage,minimum,maximum,availability
+Jean,Lead,Barista|Register,23,12,30,Off|Late|Both|Both|Both|Both|Both
+Alex,Lead,Barista|Register,24,12,30,Both|Off|Early|Both|Both|Both|Both
+Drew,Lead,Barista|Register,25,12,30,Both|Both|Off|Late|Both|Both|Both
+Marley,Lead,Barista|Register,23,12,30,Both|Both|Both|Off|Early|Both|Both
+Sage,Lead,Barista|Register,24,12,30,Both|Both|Both|Both|Off|Late|Both
+Jules,Barista,Register,19,12,30,Both|Both|Both|Both|Both|Off|Early
+Morgan,Barista,Register,20,12,30,Late|Both|Both|Both|Both|Both|Off
+Blair,Barista,Register,21,12,30,Off|Early|Both|Both|Both|Both|Both
+Ari,Barista,Register,18,12,30,Both|Off|Late|Both|Both|Both|Both
+Cam,Barista,Register,19,12,30,Both|Both|Off|Early|Both|Both|Both
+Ali,Barista,Register,20,12,30,Both|Both|Both|Off|Late|Both|Both
+Quinn,Barista,Register,21,12,30,Both|Both|Both|Both|Off|Early|Both
+Kris,Barista,Register,18,12,30,Both|Both|Both|Both|Both|Off|Late
+Lee,Barista,Register,19,12,30,Early|Both|Both|Both|Both|Both|Off
