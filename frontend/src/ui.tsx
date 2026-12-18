@@ -239,22 +239,18 @@ export function DemandChart({
   horizon?: number;
 }) {
   const rows = [
-    ...s.days
-      .slice(-n)
-      .map((d, i) => ({
-        day: d.date,
-        actual: d.demand,
-        future: i === n - 1 ? d.demand : undefined,
-        band: i === n - 1 ? [d.demand, d.demand] : undefined,
-      })),
-    ...b.f.rows
-      .slice(0, horizon)
-      .map((d) => ({
-        day: d.date,
-        actual: undefined,
-        future: d.demand,
-        band: [d.low, d.high],
-      })),
+    ...s.days.slice(-n).map((d, i) => ({
+      day: d.date,
+      actual: d.demand,
+      future: i === n - 1 ? d.demand : undefined,
+      band: i === n - 1 ? [d.demand, d.demand] : undefined,
+    })),
+    ...b.f.rows.slice(0, horizon).map((d) => ({
+      day: d.date,
+      actual: undefined,
+      future: d.demand,
+      band: [d.low, d.high],
+    })),
   ];
   return (
     <div className="chart">
@@ -749,7 +745,10 @@ export function ForecastPage({ s, b, save }: Props) {
             : best.cfe < 0
               ? "overforecast overall"
               : "underforecast overall"}
-          . Refit on all days for the live plan.
+          .{" "}
+          {import.meta.env.MODE === "pages"
+            ? "Demo forecasts were fitted on the full sample history during publication."
+            : "Refit on all days for the live plan."}
         </p>
         <Table
           headers={["Method", "CFE", "MAD", "MSE", "RMSE", "MAPE"]}

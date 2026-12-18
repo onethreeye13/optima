@@ -43,7 +43,10 @@ import {
 import { type Props, Panel, Actions, Overview, ForecastPage, Form } from "./ui";
 import { QueuePage, RosterPage } from "./staffing";
 import { Inventory, Process, Scenarios } from "./planning";
-const key = "optima-workspace-v1";
+const demoSite = import.meta.env.MODE === "pages";
+const key = demoSite ? "optima-pages-v1" : "optima-workspace-v1";
+const repoURL = "https://github.com/onethreeye13/optima";
+
 const pages = [
   "Overview",
   "Demand forecast",
@@ -78,7 +81,9 @@ const subs = [
   "Test changes before committing resources.",
   "Recommendations drawn from your current plan.",
   "Download calculations and assumptions.",
-  "Manage business units, imports and local data.",
+  demoSite
+    ? "Explore the two fictional cafés or reset your changes."
+    : "Manage business units, imports and local data.",
 ];
 function Reports({ s, b }: Props) {
   return (
@@ -135,6 +140,56 @@ function Settings({
     [unit, set] = useState(""),
     [error, fail] = useState("");
   const input = useRef<HTMLInputElement>(null);
+  if (demoSite)
+    return (
+      <>
+        <Panel title="Try Optima">
+          <p>
+            Switch between Queen West and Harbourfront in the location menu.
+            Forecasts for both cafés were computed from synthetic histories when
+            this site was built. Changes to staffing, costs, queueing and
+            inventory are calculated in your browser.
+          </p>
+          <p>
+            Try comparing three and four stations in Queue simulator. Then
+            change a shift in Workforce or increase demand in Scenario lab.
+          </p>
+          <a
+            className="repoLink"
+            href={repoURL}
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            Get the full version on GitHub ↗
+          </a>
+        </Panel>
+        <Panel title="Demo data & privacy">
+          <p>
+            Only use fictional names and settings here. Imports are available in
+            the local edition. This demo saves edits in this browser when
+            storage is available. No operational inputs are submitted to a
+            server.
+          </p>
+          <div className="tools">
+            <button
+              onClick={() =>
+                csv(
+                  "history",
+                  s.days.map((d) => ({ ...d, hourly: d.hourly.join("|") })),
+                )
+              }
+            >
+              <Download />
+              Export sample history
+            </button>
+            <button onClick={reset}>
+              <RotateCcw />
+              Reset all demo data
+            </button>
+          </div>
+        </Panel>
+      </>
+    );
   async function load(file: File) {
     try {
       fail("");
@@ -270,6 +325,7 @@ function Logo() {
   );
 }
 function App() {
+  const [persistent, setPersistent] = useState(true);
   const [units, store] = useState<Store[]>([]),
     [index, select] = useState(0),
     [b, setB] = useState<Bundle>(),
@@ -307,10 +363,16 @@ function App() {
       if (unit.team.some((x) => x.name !== x.name.trim()))
         throw Error("Remove spaces at the start or end of employee aliases.");
       const next = await analyze(unit);
-      localStorage.setItem(
-        key,
-        JSON.stringify({ units: all, index: idx, roster: next.r }),
-      );
+      try {
+        localStorage.setItem(
+          key,
+          JSON.stringify({ units: all, index: idx, roster: next.r }),
+        );
+        setPersistent(true);
+      } catch (err) {
+        if (!demoSite) throw err;
+        setPersistent(false);
+      }
       store(all);
       select(idx);
       setB(next);
@@ -330,7 +392,13 @@ function App() {
   async function init(reset = false) {
     try {
       wait(true);
-      const cached = localStorage.getItem(key);
+      let cached = null;
+      if (!reset)
+        try {
+          cached = localStorage.getItem(key);
+        } catch (err) {
+          if (!demoSite) throw err;
+        }
       const prior = !reset && cached ? JSON.parse(cached) : null;
       await apply(
         prior?.units ?? (await api<Store[]>("demo")),
@@ -480,10 +548,16 @@ function App() {
             aria-label="Manage data"
           >
             <Database />
-            <span>Data</span>
+            <span>{demoSite ? "Demo info" : "Data"}</span>
           </button>
         </div>
         <article key={revision + "-" + page}>
+          {!persistent && (
+            <p className="note">
+              Browser storage is unavailable. Changes will last only for this
+              session.
+            </p>
+          )}
           {page > 0 && (
             <div className="heading">
               <div>
@@ -533,6 +607,20 @@ function App() {
               ? "Synthetic demonstration · Juniper Coffee"
               : "Imported daily operations"}{" "}
             · CAD · {s.days.length} days of history
+            {demoSite && (
+              <>
+                {" "}
+                ·{" "}
+                <a
+                  href={repoURL}
+                  className="repoLink"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  View source ↗
+                </a>
+              </>
+            )}
           </footer>
         </article>
       </main>
@@ -544,7 +632,7 @@ function App() {
       {saved && !busy && !error && (
         <div className="toast" role="status">
           <Check />
-          Saved locally
+          {persistent ? "Saved locally" : "Updated for this session"}
         </div>
       )}
       {error && (

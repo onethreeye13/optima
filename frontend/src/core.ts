@@ -237,6 +237,8 @@ export function profile(s: Store, rows: Future[]) {
   });
 }
 export async function api<T>(path: string, body?: unknown): Promise<T> {
+  if (import.meta.env.MODE === "pages")
+    return (await import("./demo/client")).request<T>(path, body);
   const res = await fetch(
     "/api/" + path,
     body

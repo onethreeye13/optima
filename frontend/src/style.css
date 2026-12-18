@@ -1048,3 +1048,7 @@ pre {
     width: 80%;
   }
 }
+.repoLink {
+  color: var(--purple);
+  text-underline-offset: 3px;
+}

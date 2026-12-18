@@ -1,10 +1,18 @@
 # Optima
 
+**[Open the interactive demo ↗](https://onethreeye13.github.io/optima/)** · [Model validation](docs/methods.md) · [Run locally](#run-the-local-demo)
+
 **Operations planning for small teams.** Turn daily traffic into a demand forecast, identify the service levels a shift must support, assign qualified staff and decide which supplies to reorder.
 
 ![Optima overview for the fictional Queen West location](docs/overview.png)
 
 A café can have enough people on the payroll and still leave customers waiting. Optima connects the forecast to the busiest hour in each half-day, checks a waiting-time target, then tests whether the team can actually cover those shifts. Managers can change the assumptions and inspect the result. All included data describe two fictional Juniper Coffee locations. No account or paid API is required.
+
+## Explore in the browser
+
+[Try the GitHub Pages edition](https://onethreeye13.github.io/optima/) with two synthetic café locations. No installation or sign-in is needed. Start at Queen West, open **Queue simulator**, change **Stations** to 4, select **Run simulation** and then **Apply service settings**. Return to Overview to see the revised peak wait. Try locking a shift in **Workforce** or changing a lead time in **Inventory**.
+
+For the public site, the Python forecast engine fits the example histories during the build. Switching methods selects the corresponding projections. The queue, stock, process and scenario models run in the browser. A Web Worker uses HiGHS WebAssembly to optimize the schedule. The published site accepts no CSV imports. Use fictional edits only, as settings are stored locally in the browser. Select **Demo info** to reset the examples. [Build and verification notes](docs/pages.md).
 
 ## Run the local demo
 
@@ -89,7 +97,7 @@ python -m playwright install chromium
 
 Start the built application on port 8000. In a second terminal with the same virtual environment, run **python tests/browser.py**. Set BROWSER_PATH to a Chromium executable if needed. Set CAPTURE=1 to regenerate both screenshots. The workflow uses a temporary browser profile and exercises edits, infeasibility, downloads, CSV import, persistence and navigation at mobile width. CI configuration also includes a Docker build.
 
-## Privacy and deployment boundaries
+## Local edition privacy and deployment boundaries
 
 The app stores workspace inputs, shift locks, the active roster and scenario settings in unencrypted localStorage. The active schedule is recalculated on load and may change between equally good assignments. Export CSV for a fixed record. Use aliases for employees. Access to an individual schedule filter is not an access control. Clearing site data erases local changes.
 
