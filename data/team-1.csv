@@ -1,0 +1,15 @@
+name,role,skills,wage,minimum,maximum,availability
+Avery,Lead,Barista|Register,23,12,30,Off|Late|Both|Both|Both|Both|Both
+Ellis,Lead,Barista|Register,24,12,30,Both|Off|Early|Both|Both|Both|Both
+Mika,Lead,Barista|Register,25,12,30,Both|Both|Off|Late|Both|Both|Both
+Sam,Lead,Barista|Register,23,12,30,Both|Both|Both|Off|Early|Both|Both
+Jamie,Lead,Barista|Register,24,12,30,Both|Both|Both|Both|Off|Late|Both
+Robin,Barista,Register,19,12,30,Both|Both|Both|Both|Both|Off|Early
+Nico,Barista,Register,20,12,30,Late|Both|Both|Both|Both|Both|Off
+Riley,Barista,Register,21,12,30,Off|Early|Both|Both|Both|Both|Both
+Casey,Barista,Register,18,12,30,Both|Off|Late|Both|Both|Both|Both
+Taylor,Barista,Register,19,12,30,Both|Both|Off|Early|Both|Both|Both
+Jo,Barista,Register,20,12,30,Both|Both|Both|Off|Late|Both|Both
+Indy,Barista,Register,21,12,30,Both|Both|Both|Both|Off|Early|Both
+Kai,Barista,Register,18,12,30,Both|Both|Both|Both|Both|Off|Late
+Noa,Barista,Register,19,12,30,Early|Both|Both|Both|Both|Both|Off
